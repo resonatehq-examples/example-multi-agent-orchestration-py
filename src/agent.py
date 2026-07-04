@@ -26,9 +26,6 @@ if TYPE_CHECKING:
 
 load_dotenv()
 
-url = os.environ.get("RESONATE_URL", "http://localhost:8001")
-resonate = Resonate(url=url)
-
 
 class OrchestrationResult(TypedDict):
     status: str
@@ -198,6 +195,9 @@ async def orchestrate(ctx: "Context", topic: str, crash_on_writer: bool = False)
 
 
 async def _main() -> None:
+    url = os.environ.get("RESONATE_URL", "http://localhost:8001")
+    resonate = Resonate(url=url)
+
     # OpenAI() reads OPENAI_API_KEY and OPENAI_BASE_URL from the environment
     # automatically. OPENAI_BASE_URL can point to a local mock for CI/testing.
     resonate.with_dependency(OpenAI())
